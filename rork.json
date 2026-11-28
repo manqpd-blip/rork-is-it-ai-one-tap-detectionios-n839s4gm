@@ -1,0 +1,13 @@
+{
+  "apps": [
+    {
+      "name": "Is it AI",
+      "path": "ios-is-it-ai",
+      "framework": "swift",
+      "settings": {
+        "swiftSibling": false
+      }
+    }
+  ],
+  "$schema": "https://rork.com/schema/rork.json"
+}
