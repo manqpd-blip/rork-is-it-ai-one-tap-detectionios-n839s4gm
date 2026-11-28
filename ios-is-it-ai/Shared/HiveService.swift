@@ -15,6 +15,7 @@ nonisolated struct HiveResult: Sendable {
 nonisolated enum CheckError: LocalizedError, Sendable {
     case unreadableImage
     case offline
+    case consentNeeded
     case rejected(String)
     case server(Int)
     case unexpectedResponse
@@ -23,6 +24,7 @@ nonisolated enum CheckError: LocalizedError, Sendable {
         switch self {
         case .unreadableImage: "Couldn't read that image."
         case .offline: "No connection. Try again in a moment."
+        case .consentNeeded: "Approval needed. Open Is it AI? once to allow checking."
         case .rejected(let message): message
         case .server(let code): "Detection service error (\(code)). Try again."
         case .unexpectedResponse: "Got an unexpected answer. Try again."
@@ -34,6 +36,8 @@ nonisolated enum CheckError: LocalizedError, Sendable {
 nonisolated struct HiveService: Sendable {
     // TODO: Move this key to a server before publishing so it can't be extracted from the app.
     private static let apiKey = "k7HiB65dwNdklnQenfb11w=="
+    // Deploy (formerly Hive) still serves this model from api.thehive.ai — api.deploy.com does not
+    // host it (404). Recheck docs.deploy.com before moving anything.
     private static let endpoint = URL(string: "https://api.thehive.ai/api/v3/hive/ai-generated-and-deepfake-content-detection")!
 
     private static let nonGeneratorClasses: Set<String> = [
@@ -81,7 +85,7 @@ nonisolated struct HiveService: Sendable {
         .networkConnectionLost, .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed, .secureConnectionFailed
     ]
 
-    /// Sends a JPEG to Hive and returns the verdict. Retries once, quickly, on a dropped connection.
+    /// Sends a JPEG to Deploy (formerly Hive) and returns the verdict. Retries once, quickly, on a dropped connection.
     func analyze(jpeg: Data) async throws -> HiveResult {
         var request = URLRequest(url: Self.endpoint, timeoutInterval: 15)
         request.httpMethod = "POST"
@@ -112,8 +116,13 @@ nonisolated struct HiveService: Sendable {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         let decoded = try? JSONDecoder().decode(ResponseBody.self, from: data)
         guard (200..<300).contains(status) else {
-            if status == 400, let message = decoded?.message {
-                throw CheckError.rejected(message.contains("processing your file") ? "Hive couldn't read that image. Try another one." : message)
+            if let message = decoded?.message {
+                if message.contains("paused") {
+                    throw CheckError.rejected("The detection service is paused. Try again shortly.")
+                }
+                if status == 400 {
+                    throw CheckError.rejected(message.contains("processing your file") ? "Hive couldn't read that image. Try another one." : message)
+                }
             }
             throw CheckError.server(status)
         }

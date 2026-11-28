@@ -10,7 +10,8 @@ nonisolated enum SetupState {
     static let latestShortcutLinkVersion = 2
 
     /// Name of the ready-made shortcut as it appears in the Shortcuts app.
-    static let shortcutName = "Check Screenshot for AI"
+    /// Must match the name the iCloud link installs under exactly — the practice run targets it by name.
+    static let shortcutName = "Check Screen For AI x1"
 
     /// The ready-made shortcut on iCloud — opens straight into Shortcuts' Add screen.
     static let shortcutICloudLink: URL? = URL(string: "https://www.icloud.com/shortcuts/d453150229404be1a43054b5d332a27f")

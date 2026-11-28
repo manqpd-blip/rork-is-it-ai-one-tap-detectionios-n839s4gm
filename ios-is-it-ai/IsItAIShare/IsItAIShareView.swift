@@ -97,6 +97,7 @@ final class ShareCheckModel {
 
 struct ShareView: View {
     @State private var model: ShareCheckModel
+    @State private var consented = UploadConsent.accepted
 
     init(extensionContext: NSExtensionContext?) {
         _model = State(initialValue: ShareCheckModel(context: extensionContext))
@@ -116,13 +117,46 @@ struct ShareView: View {
                         .foregroundStyle(Palette.text)
                 }
                 Spacer(minLength: 0)
-                content
+                if consented { content } else { consentCard }
                 Spacer(minLength: 0)
             }
             .padding(20)
         }
         .preferredColorScheme(.dark)
-        .task { await model.run() }
+        .task { if consented { await model.run() } }
+    }
+
+    /// App Review 5.1.1: the extension uploads too, so it asks with the recipient named.
+    private var consentCard: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "square.and.arrow.up.fill")
+                .font(.system(size: 34, weight: .black))
+                .foregroundStyle(Palette.text)
+                .frame(width: 64, height: 64)
+                .background(Palette.surfaceRaised, in: .rect(cornerRadius: 18))
+            Text("Send to the detector?")
+                .font(.system(size: 26, weight: .black))
+                .foregroundStyle(Palette.text)
+            Text("Checking sends this image to Hive AI's detection service and shows the verdict. Nothing else is shared, and your History stays on this iPhone.")
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(Palette.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                UploadConsent.accept()
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { consented = true }
+                Task { await model.run() }
+            } label: {
+                Label("Allow & check", systemImage: "checkmark.circle.fill")
+                    .font(.system(size: 17, weight: .heavy))
+                    .foregroundStyle(Palette.canvas)
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .background(Palette.text, in: .capsule)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(20)
+        .background(Palette.surfaceRaised.opacity(0.7), in: .rect(cornerRadius: 22))
     }
 
     @ViewBuilder

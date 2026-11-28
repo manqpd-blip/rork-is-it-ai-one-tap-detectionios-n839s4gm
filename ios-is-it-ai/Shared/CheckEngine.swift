@@ -89,6 +89,8 @@ nonisolated enum CheckEngine {
 
     /// Sends one or two prepared images in parallel and averages the scores.
     static func analyze(_ prepared: PreparedImage, second: Data? = nil, source: CheckSource, save: Bool = true) async throws -> CheckOutcome {
+        // Nothing leaves the phone before the user allowed it — App Review 5.1.1.
+        guard UploadConsent.accepted else { throw CheckError.consentNeeded }
         let uploads = [prepared.upload] + (second.map { [$0] } ?? [])
         let start = ContinuousClock.now
 

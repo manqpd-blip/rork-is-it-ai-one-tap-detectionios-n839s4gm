@@ -46,8 +46,14 @@ enum SystemSettings {
             return
         }
         UIApplication.shared.open(url) { success in
-            if !success {
+            if success { return }
+            if candidates.count > 1 {
                 open(candidates: Array(candidates.dropFirst()))
+            } else {
+                // Apple blocks the private prefs schemes on most iOS versions. The app's own
+                // Settings page is the one officially supported route — land there so the
+                // user is never left with a button that silently does nothing.
+                openAppSettings()
             }
         }
     }

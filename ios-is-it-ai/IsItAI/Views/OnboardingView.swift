@@ -8,7 +8,7 @@ struct OnboardingView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
-    @State private var step: Step = .welcome
+    @State private var step: Step = UploadConsent.accepted ? .welcome : .consent
     @State private var allowPhase: AllowPhase = .idle
     @State private var didOpenShortcut: Bool = false
     @State private var settingsCountdown: Int?
@@ -20,7 +20,7 @@ struct OnboardingView: View {
     @State private var testStartedAt: Date = .distantFuture
 
     enum Step: Int, CaseIterable {
-        case welcome, allow, shortcut, practice, trigger, test
+        case consent, welcome, allow, shortcut, practice, trigger, test
     }
 
     enum AllowPhase: Int {
@@ -34,6 +34,7 @@ struct OnboardingView: View {
             topBar
             ZStack {
                 switch step {
+                case .consent: consentStep.transition(slide)
                 case .welcome: welcome.transition(slide)
                 case .allow: allowStep.transition(slide)
                 case .shortcut: shortcutStep.transition(slide)
@@ -84,7 +85,7 @@ struct OnboardingView: View {
         switch candidate {
         case .allow: permissions.notificationStatus != .notDetermined && permissions.hasRegisteredLiveActivities
         case .shortcut, .practice: model.hasUsedShortcut
-        case .welcome, .trigger, .test: false
+        case .consent, .welcome, .trigger, .test: false
         }
     }
 
@@ -101,6 +102,8 @@ struct OnboardingView: View {
         switch entered {
         case .allow:
             await runAllow()
+        case .consent:
+            break
         case .welcome:
             // Starts on its own; the button is only for the impatient.
             try? await Task.sleep(for: .milliseconds(1800))
@@ -199,8 +202,8 @@ struct OnboardingView: View {
                     .foregroundStyle(Palette.text)
                     .frame(width: 44, height: 44)
             }
-            .opacity(step == .welcome ? 0 : 1)
-            .disabled(step == .welcome)
+            .opacity(step.rawValue <= Step.welcome.rawValue ? 0 : 1)
+            .disabled(step.rawValue <= Step.welcome.rawValue)
             .accessibilityLabel("Back")
 
             HStack(spacing: 6) {
@@ -222,6 +225,14 @@ struct OnboardingView: View {
     }
 
     // MARK: Steps
+
+    /// App Review 5.1.1: name the recipient before the first upload. Skipped once accepted.
+    private var consentStep: some View {
+        ConsentView(
+            onAccepted: { advance(from: .consent) },
+            onDeclined: { model.finishOnboarding() }
+        )
+    }
 
     private var welcome: some View {
         VStack(spacing: 0) {
@@ -509,7 +520,7 @@ private struct StepLayout<Illustration: View, Actions: View>: View {
                 .frame(height: 260)
             Spacer(minLength: 20)
             VStack(alignment: .leading, spacing: 10) {
-                Text("STEP \(number) OF \(OnboardingView.Step.allCases.count - 1)")
+                Text("STEP \(number) OF \(OnboardingView.Step.allCases.count - 2)")
                     .font(.system(size: 12, weight: .bold).monospaced())
                     .kerning(2)
                     .foregroundStyle(Palette.textSecondary)

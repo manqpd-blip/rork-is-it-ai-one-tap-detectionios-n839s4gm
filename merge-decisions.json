@@ -1,0 +1,387 @@
+{
+  "group": "isitai",
+  "canonical": "rork-is-it-ai-one-tap-detectionios-n839s4gm",
+  "generatedAt": "2026-11-28T09:56:05.269Z",
+  "sources": [
+    {
+      "label": "backup:2c64g4sp1sfakpj2f8jkz",
+      "kind": "backup",
+      "files": 72,
+      "todo": 1
+    },
+    {
+      "label": "backup:n839s4gmjdzid4tdqj15g",
+      "kind": "backup",
+      "files": 67,
+      "todo": 1
+    }
+  ],
+  "totalFiles": 72,
+  "linesChosen": 9128,
+  "sourceFileCounts": {
+    "backup:2c64g4sp1sfakpj2f8jkz": 72,
+    "backup:n839s4gmjdzid4tdqj15g": 0
+  },
+  "decisions": [
+    {
+      "path": ".gitignore",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/.gitignore",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI.xcodeproj/project.pbxproj",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Assets.xcassets/Contents.json",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/ContentView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "rank(recency>comprehensiveness>refinement)"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Intents/CheckScreenshotIntent.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Assets.xcassets/woman_portrait_golden_hour.imageset/Contents.json",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Assets.xcassets/woman_portrait_golden_hour.imageset/woman_portrait_golden_hour.png",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/IsItAIApp.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/PrivacyInfo.xcprivacy",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/BackgroundKeepAlive.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/DebugExport.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Resources/silence.caf",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/IsItAI.entitlements",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/DiagnosticsLog.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/SystemSettings.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "rank(recency>comprehensiveness>refinement)"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/LiveActivityController.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/ShortcutEvents.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/DeviceInfo.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/PermissionCenter.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Services/VerdictNotifier.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/ViewModels/StressTestRunner.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/Buttons.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/ViewModels/AppModel.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/CheckDetailView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "line-superset"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/AdvancedSettingsView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/ConsentView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/Components.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/IslandPreviews.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/DiagnosticsView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/HistoryView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/HomeView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/OnboardingView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "rank(recency>comprehensiveness>refinement)"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIShare/IsItAIShare.entitlements",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIShare/IsItAIShareView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "rank(recency>comprehensiveness>refinement)"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/VerdictBannerView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAI/Views/SetupView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIShare/Info.plist",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIShare/PrivacyInfo.xcprivacy",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIShare/ShareViewController.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIUITests/IsItAIUITests.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIUITests/IsItAIUITestsLaunchTests.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIWidget/CheckLiveActivity.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAITests/IsItAITests.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIWidget/Info.plist",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIWidget/PrivacyInfo.xcprivacy",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIWidget/IsItAIWidget.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/CheckActivityAttributes.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIWidget/IsItAIWidget.entitlements",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/IsItAIWidget/IsItAIWidgetBundle.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/CheckEngine.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "line-superset"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/CheckSettings.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/ConfidenceRingView.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/Haptics.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/HistoryRepository.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/CheckRecord.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/HiveService.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "rank(recency>comprehensiveness>refinement)"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/ImagePreparer.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/IslandStyle.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/IslandDisplay.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/Palette.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/IslandViews.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/SetupState.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "rank(recency>comprehensiveness>refinement)"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/UploadConsent.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/Timing.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/SmartCrop.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "ios-is-it-ai/Shared/Verdict.swift",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    },
+    {
+      "path": "rork.json",
+      "source": "backup:2c64g4sp1sfakpj2f8jkz",
+      "reason": "identical-after-normalization"
+    }
+  ]
+}

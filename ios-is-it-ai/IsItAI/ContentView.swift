@@ -8,6 +8,7 @@ struct ContentView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab: AppTab = .home
+    @State private var needsConsent = false
 
     var body: some View {
         @Bindable var model = model
@@ -38,7 +39,6 @@ struct ContentView: View {
                 Task { await model.refreshPermissions() }
             }
         }
-        .task { await model.requestPendingPermissionsOnLaunch() }
         .sheet(item: $model.latestResult) { record in
             NavigationStack {
                 CheckDetailView(record: record)
@@ -53,6 +53,21 @@ struct ContentView: View {
         .fullScreenCover(isPresented: $model.isOnboardingPresented) {
             OnboardingView()
                 .environment(model)
+        }
+        // Returning users who never saw the consent screen (pre-consent installs).
+        .background {
+            Color.clear
+                .fullScreenCover(isPresented: $needsConsent) {
+                    ConsentView(onAccepted: { needsConsent = false })
+                }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            if !UploadConsent.accepted, !model.isOnboardingPresented { needsConsent = true }
+        }
+        .task {
+            if !UploadConsent.accepted, !model.isOnboardingPresented { needsConsent = true }
+            await model.requestPendingPermissionsOnLaunch()
         }
     }
 }

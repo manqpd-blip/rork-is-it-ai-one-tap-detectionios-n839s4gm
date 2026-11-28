@@ -8,6 +8,7 @@ struct CheckDetailView: View {
     @State private var fullImage: UIImage?
     /// History shows what was actually checked — the cropped area. Tap to see the full screenshot instead.
     @State private var showCrop: Bool = true
+    @State private var showScoreInfo: Bool = false
     @State private var outlineDrawn: Bool = false
     @State private var progress: Double = 0
     @State private var stampLanded: Bool = false
@@ -84,6 +85,12 @@ struct CheckDetailView: View {
                         .resizable()
                         .scaledToFit()
                         .transition(.opacity.combined(with: .scale(scale: 0.96)))
+                        .overlay(alignment: .bottomTrailing) {
+                            // Where this crop came from, at a glance.
+                            MiniOverview(full: full, crop: crop, color: color)
+                                .padding(10)
+                                .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                        }
                 } else {
                     Image(uiImage: full)
                         .resizable()
@@ -154,6 +161,26 @@ struct CheckDetailView: View {
                     .font(.system(size: 28, weight: .black))
                     .foregroundStyle(record.verdict.color)
                     .fixedSize(horizontal: false, vertical: true)
+                if model.realPercentages {
+                    Button {
+                        withAnimation(.snappy) { showScoreInfo.toggle() }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: showScoreInfo ? "info.circle.fill" : "info.circle")
+                            Text(showScoreInfo ? "Hide" : "What's this score?")
+                        }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Palette.textSecondary)
+                    }
+                    .buttonStyle(.plain)
+                    if showScoreInfo {
+                        Text("The detector's raw estimate for this image, not a certainty. Detection scores can be off by about ±10 points either way, so read it as a strong signal — not proof.")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Palette.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
+                }
                 if let tool = record.likelyTool {
                     Label("Likely \(tool)", systemImage: "wand.and.stars")
                         .font(.system(size: 14, weight: .semibold))
@@ -246,6 +273,38 @@ struct CheckDetailView: View {
         var text = record.verdict.title
         if let tool = record.likelyTool { text += ", likely \(tool)" }
         return text + ". Checked with Is it AI?"
+    }
+}
+
+/// Small picture-in-picture of the full screenshot with the checked area bracketed, shown over the crop.
+private struct MiniOverview: View {
+    let full: UIImage
+    let crop: CropInfo
+    let color: Color
+
+    var body: some View {
+        Image(uiImage: full)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 76)
+            .overlay {
+                GeometryReader { geo in
+                    let rect = CGRect(
+                        x: crop.x * geo.size.width, y: crop.y * geo.size.height,
+                        width: crop.width * geo.size.width, height: crop.height * geo.size.height
+                    )
+                    CornerBrackets(rect: rect)
+                        .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                        .shadow(color: color.opacity(0.7), radius: 2)
+                }
+            }
+            .clipShape(.rect(cornerRadius: 10))
+            .overlay {
+                RoundedRectangle(cornerRadius: 10)
+                    .strokeBorder(.white.opacity(0.35), lineWidth: 1)
+            }
+            .shadow(color: .black.opacity(0.45), radius: 8, y: 3)
+            .accessibilityLabel("Full screenshot with the checked area outlined. Tap to show it.")
     }
 }
 
